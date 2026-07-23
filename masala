@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มาซาล่าคราฟ | ชามาซาล่า & กาแฟมาซาล่า</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #7b341e;
+            --secondary-color: #d97706;
+            --dark-color: #291b16;
+            --light-color: #fffbeb;
+            --accent-color: #fef3c7;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        .hero {
+            background: linear-gradient(rgba(41, 27, 22, 0.75), rgba(41, 27, 22, 0.75)), url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            color: #f3f4f6;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+        }
+        .btn:hover {
+            background-color: #b45309;
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .menu-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 5px solid var(--secondary-color);
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+        .menu-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .menu-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        .menu-card ul {
+            list-style: none;
+            text-align: left;
+            margin-top: 1rem;
+        }
+        .menu-card li {
+            padding: 0.4rem 0;
+            border-bottom: 1px dashed #f3f4f6;
+            color: #4b5563;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .benefit-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .benefit-card h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            margin-bottom: 2rem;
+            color: #e5e7eb;
+        }
+        footer {
+            background-color: var(--dark-color);
+            color: #9ca3af;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">☕ มาซาลา คราฟต์</a>
+            <ul class="nav-links">
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#menu">เมนู</a></li>
+                <li><a href="#benefits">ประโยชน์</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Masala Craft ชามาซาล่า & กาแฟมาซาล่า</h1>
+            <p>สัมผัสความหอมกรุ่นของชาและกาแฟที่เราตั้งใจคราฟต์เครื่องเทศแท้ทุกแก้ว เพื่อความอบอุ่นและลงตัวในทุกมิติที่คุณชื่นชอบ</p>
+            <a href="#menu" class="btn">เลือกเมนูโปรด</a>
+        </div>
+    </section>
+
+    <section id="menu" class="container">
+        <h2 class="section-title">เลือกแก้วที่ใช่สำหรับคุณ</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-icon">🍵</div>
+                <h3>มาซาล่าชา</h3>
+                <ul>
+                    <li>✨ หอมกลิ่นเครื่องเทศธรรมชาติแท้</li>
+                    <li>🥛 นุ่มละมุน ดื่มง่าย สบายท้อง</li>
+                    <li>🧡 ให้ความอบอุ่นและผ่อนคลาย</li>
+                    <li>⏰ เหมาะสำหรับดื่มช่วงบ่ายหรือผ่อนคลาย</li>
+                </ul>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">☕</div>
+                <h3>กาแฟมาซาล่า</h3>
+                <ul>
+                    <li>🔥 กาแฟเข้มข้นผสานเครื่องเทศหอมหวาน</li>
+                    <li>⚡ รสชาติที่มีมิติและเป็นเอกลักษณ์</li>
+                    <li>☕ เติมพลังและความสดชื่นให้เต็มที่</li>
+                    <li>🌅 เหมาะสำหรับตอนเช้าหรือก่อนเริ่มงาน</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" style="background-color: #fefce8;">
+        <div class="container">
+            <h2 class="section-title">ประโยชน์จากเครื่องเทศธรรมชาติ</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌿</div>
+                    <h4>ช่วยย่อยอาหาร</h4>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h4>เสริมภูมิคุ้มกัน</h4>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">✨</div>
+                    <h4>สารต้านอนุมูลอิสระ</h4>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">❤️</div>
+                    <h4>บำรุงร่างกายให้สดชื่น</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <div class="cta-section">
+            <h2>แล้วคุณล่ะ...ชอบแก้วไหนมากกว่ากัน?</h2>
+            <p>ชามาซาล่าหอมละมุน หรือ ☕ กาแฟมาซาล่าเข้มข้น คอมเมนต์บอก Masala Craft ได้เลย!</p>
+            <a href="https://www.facebook.com/MasalaCraftG1?locale=th_TH" target="_blank" class="btn">สั่งซื้อเลยผ่าน Facebook</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Masala Craft รังสรรค์ด้วยความใส่ใจในทุกแก้ว</p>
+    </footer>
+
+</body>
+</html>
